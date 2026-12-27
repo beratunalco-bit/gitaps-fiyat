@@ -152,7 +152,7 @@ async function requestCloud(name,method="GET",data){const res=await fetch(API+"/
 function msg(t){notice.textContent=t;setStatus(t)}
 function getBusiness(){return {sales:structuredClone(sales),stock:structuredClone(stock),stands:[...stands]}}
 function refreshStand(){const sel=document.getElementById("standSelect");if(!stands.includes(selectedStand))selectedStand=stands[0];if(sel){sel.replaceChildren(...stands.map(x=>new Option(x,x)));sel.value=selectedStand}const rpt=document.getElementById("reportStandFilter");if(rpt){const cur=rpt.value;rpt.replaceChildren(new Option("Tüm standlar","all"),...stands.map(x=>new Option(x,x)));rpt.value=stands.includes(cur)?cur:"all"}}
-function redraw(){window.DB=DB;document.getElementById("count").textContent=Object.keys(DB).length.toLocaleString("tr-TR");refreshStand();renderCart();renderSales();renderProducts();window.renderReport?.()}
+function redraw(){window.DB=DB;refreshStand();renderCart();renderSales();renderProducts();window.renderReport?.()}
 function setBusiness(d){sales=d.sales;stock=d.stock;stands=d.stands;redraw()}
 function setCatalog(d){DB=d;window.DB=DB;redraw()}
 function lock(value){busy=value;screen.inert=value||!cloudReady;document.getElementById("cloudBusy").hidden=!value}
